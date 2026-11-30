@@ -1,139 +1,429 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
+<!-- ============================================================
+     ENCABEZADO DEL DOCUMENTO (no se ve en la página)
+     Título de la pestaña, descripción para buscadores y datos
+     que usan las redes sociales al compartir el enlace.
+     ============================================================ -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-
-<!-- 1. TÍTULO DE LA PESTAÑA DEL NAVEGADOR: escriba aquí su titular -->
-<title>Escriba aquí su titular</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,700&family=Source+Sans+3:wght@400;700&display=swap" rel="stylesheet">
-
+<!-- Título que aparece en la pestaña del navegador -->
+<title>1.320 de 1.320: las metas que se cumplen al milímetro en el Bienestar Animal de Barranquilla</title>
+<!-- Resumen que muestran Google y otros buscadores -->
+<meta name="description" content="Un análisis de 32 informes de gestión en SECOP II muestra que el Distrito paga mensualidades casi fijas mientras las esterilizaciones y jornadas rozan los topes pactados.">
+<!-- Autora de la nota -->
+<meta name="author" content="Ángeles Castaño Velásquez">
+<!-- Vista previa al compartir en redes (título, resumen e imagen) -->
+<meta property="og:title" content="1.320 de 1.320: las metas que se cumplen al milímetro en el Bienestar Animal de Barranquilla">
+<meta property="og:description" content="Corte de cuentas del Centro de Bienestar Animal de Barranquilla: $17.810 millones facturados por su operación entre 2023 y 2026.">
+<meta property="og:image" content="img/fachada.jpg">
+<meta property="og:type" content="article">
+<!-- Tipografías: Lilita One (titulares), Rubik (textos de apoyo) y Source Serif 4 (cuerpo de la nota) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Rubik:wght@400;500;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<!-- ============================================================
+     ESTILOS (CSS): colores, tipografías y diseño de cada sección
+     ============================================================ -->
 <style>
-  /* COLORES: cambie --acento por el color de su medio (código hexadecimal) */
-  :root { --acento: #c8102e; --tinta: #1b1f24; --suave: #5b6370; --linea: #e3e0d8; --papel: #f7f4ee; }
+  /* ---------- paleta de colores y tipografías (tomada de la referencia visual) ---------- */
+  :root{
+    --naranja:#F26B2C;
+    --naranja-osc:#D9531A;
+    --amarillo:#FFC21A;
+    --crema:#FFF3DF;
+    --crema-2:#FBE6C4;
+    --verde:#6FAE6B;
+    --lavanda:#B9AEEA;
+    --azul:#4C86C6;
+    --tinta:#2A1A12;
+    --tinta-2:#5A4536;
+    --borde:2.5px solid var(--tinta);
+    --radio:18px;
+    --display:"Lilita One", "Rubik", system-ui, sans-serif;
+    --sans:"Rubik", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --serif:"Source Serif 4", Georgia, "Times New Roman", serif;
+  }
+  /* ---------- estilos generales de la página ---------- */
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--crema);color:var(--tinta);font-family:var(--serif);font-size:19px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  a{color:var(--naranja-osc);text-decoration-thickness:1.5px;text-underline-offset:3px}
+  a:hover{color:var(--tinta)}
 
-  body { margin: 0; color: var(--tinta); background: #ffffff;
-         font-family: "Source Serif 4", Georgia, serif; font-size: 19px; line-height: 1.65; }
-  header { background: var(--papel); border-bottom: 1px solid var(--linea); padding: 40px 16px; }
-  header div, article, footer { max-width: 680px; margin: 0 auto; }
-  article { padding: 32px 16px; }
-  footer { padding: 16px; border-top: 1px solid var(--linea); color: var(--suave);
-           font-family: "Source Sans 3", Arial, sans-serif; font-size: 14px; }
+  /* ---------- barra superior ---------- */
+  .topbar{background:var(--tinta);color:var(--crema);font-family:var(--sans);font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:10px 20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .topbar strong{color:var(--amarillo);font-weight:700}
 
-  .seccion { display: inline-block; background: var(--acento); color: #ffffff; padding: 4px 10px;
-             font: 700 13px "Source Sans 3", Arial, sans-serif; text-transform: uppercase; letter-spacing: .1em; }
-  h1 { font-size: 40px; line-height: 1.15; margin: 16px 0; }
-  .bajada { font-family: "Source Sans 3", Arial, sans-serif; font-size: 21px; line-height: 1.5; margin: 0 0 16px; }
-  .firma { font-family: "Source Sans 3", Arial, sans-serif; font-size: 15px; color: var(--suave); margin: 0; }
-  h2 { font-family: "Source Sans 3", Arial, sans-serif; font-size: 25px; line-height: 1.25; margin: 1.8em 0 .5em; }
+  /* ---------- portada ---------- */
+  .hero{position:relative;background:linear-gradient(var(--naranja) calc(100% - 190px), var(--crema) calc(100% - 190px));overflow:hidden;padding:64px 20px 8px}
+  .hero-inner{position:relative;z-index:2;max-width:1080px;margin:0 auto}
+  .kicker{display:inline-flex;align-items:center;gap:8px;background:var(--crema);border:var(--borde);border-radius:999px;padding:6px 16px;font-family:var(--sans);font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+  .kicker .dot{width:10px;height:10px;border-radius:50%;background:var(--verde);border:2px solid var(--tinta)}
+  h1{font-family:var(--display);font-weight:400;color:var(--crema);font-size:clamp(40px,7vw,86px);line-height:.98;letter-spacing:-.01em;margin:22px 0 22px;max-width:15ch;text-shadow:3px 3px 0 var(--naranja-osc)}
+  h1 .big{display:block;color:var(--amarillo);font-size:1.18em;text-shadow:4px 4px 0 var(--tinta)}
+  .bajada{font-family:var(--sans);font-size:clamp(18px,2vw,22px);line-height:1.5;color:var(--tinta);max-width:58ch;margin:0 0 26px;font-weight:500}
+  .byline{font-family:var(--sans);font-size:15px;color:var(--tinta);display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:40px}
+  .byline b{font-weight:700}
+  .hero-photo{position:relative;z-index:2;max-width:1080px;margin:0 auto 12px}
+  .hero-photo .frame{border:var(--borde);border-radius:var(--radio);overflow:hidden;background:var(--crema);box-shadow:8px 8px 0 var(--tinta)}
+  .hero-photo img{width:100%;height:auto;aspect-ratio:16/7.5;object-fit:cover}
+  .hero-photo figcaption{background:var(--crema);border-top:var(--borde)}
+  .deco{position:absolute;z-index:1;pointer-events:none}
+  .deco.f1{width:220px;top:-40px;right:-40px;color:var(--amarillo)}
+  .deco.f2{width:120px;top:48%;left:-36px;color:var(--crema-2);opacity:.9}
+  .deco.b1{width:150px;top:120px;right:12%;color:var(--crema);transform:rotate(-24deg);opacity:.95}
+  .deco.b2{width:96px;top:62%;right:4%;color:var(--amarillo);transform:rotate(18deg)}
+  .spacer-hero{height:40px}
 
-  .cifras { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 28px 0;
-            font-family: "Source Sans 3", Arial, sans-serif; }
-  .cifras div { border-top: 4px solid var(--acento); padding-top: 8px; font-size: 15px; color: var(--suave); }
-  .cifras b { display: block; font-size: 32px; color: var(--tinta); }
+  /* ---------- pies de foto ---------- */
+  figcaption{font-family:var(--sans);font-size:14.5px;line-height:1.45;color:var(--tinta-2);padding:12px 16px}
+  figcaption .credito{display:inline-block;margin-left:6px;font-weight:700;color:var(--tinta);background:var(--amarillo);border:1.5px solid var(--tinta);border-radius:6px;padding:0 7px;font-size:12.5px;letter-spacing:.02em;white-space:nowrap}
+  figcaption .credito a{color:inherit;text-decoration:none}
+  figcaption .credito a:hover{text-decoration:underline}
 
-  blockquote { margin: 2em 0; padding-left: 20px; border-left: 4px solid var(--acento); font-size: 23px; font-style: italic; }
-  blockquote cite { display: block; margin-top: 8px; font: normal 15px "Source Sans 3", Arial, sans-serif; color: var(--suave); }
+  /* ---------- cifras clave ---------- */
+  .stats{max-width:1080px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .stat{border:var(--borde);border-radius:var(--radio);padding:22px 20px 20px;position:relative;box-shadow:5px 5px 0 var(--tinta);font-family:var(--sans)}
+  .stat:nth-child(1){background:var(--amarillo)}
+  .stat:nth-child(2){background:var(--verde)}
+  .stat:nth-child(3){background:var(--lavanda)}
+  .stat:nth-child(4){background:var(--crema-2)}
+  .stat .num{font-family:var(--display);font-size:clamp(32px,3.6vw,44px);line-height:1;display:block;margin-bottom:10px}
+  .stat p{margin:0;font-size:15px;line-height:1.45}
+  .section-label{max-width:1080px;margin:0 auto 18px;padding:0 20px;font-family:var(--sans);font-weight:800;text-transform:uppercase;letter-spacing:.1em;font-size:13px;color:var(--naranja-osc)}
 
-  figure { margin: 2em 0; padding: 16px 0; border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea); }
-  figure img { width: 100%; height: auto; }
-  figcaption { font-family: "Source Sans 3", Arial, sans-serif; font-size: 13px; color: var(--suave); margin-top: 8px; }
+  /* ---------- cuerpo ---------- */
+  .article{max-width:720px;margin:0 auto;padding:0 20px}
+  .article p{margin:0 0 1.2em}
+  .lead{font-size:1.14em;line-height:1.6}
+  .lead::first-letter{font-family:var(--display);float:left;font-size:4.1em;line-height:.82;padding:6px 10px 0 0;color:var(--naranja)}
+  h2{font-family:var(--display);font-weight:400;font-size:clamp(30px,4vw,42px);line-height:1.05;margin:2.2em 0 .7em;position:relative;padding-top:56px}
+  h2::before{content:"";position:absolute;top:0;left:0;width:46px;height:46px;background:currentColor;
+    -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 6c8 0 12 12 18 16s19-1 23 6-5 15-5 22 9 15 5 22-17 2-23 6-10 16-18 16-12-12-18-16-19 1-23-6 5-15 5-22-9-15-5-22 17-2 23-6S42 6 50 6z'/%3E%3C/svg%3E") center/contain no-repeat;
+            mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 6c8 0 12 12 18 16s19-1 23 6-5 15-5 22 9 15 5 22-17 2-23 6-10 16-18 16-12-12-18-16-19 1-23-6 5-15 5-22-9-15-5-22 17-2 23-6S42 6 50 6z'/%3E%3C/svg%3E") center/contain no-repeat}
+  h2.c1::before{color:var(--naranja)} h2.c2::before{color:var(--verde)} h2.c3::before{color:var(--lavanda)} h2.c4::before{color:var(--amarillo)}
+  h2 .hl{background:linear-gradient(transparent 62%, var(--amarillo) 62%, var(--amarillo) 92%, transparent 92%)}
 
-  .metodo { background: var(--papel); border: 1px solid var(--linea); padding: 4px 20px 12px; margin-top: 2.5em;
-            font-family: "Source Sans 3", Arial, sans-serif; font-size: 16px; }
-  .metodo h2 { margin-top: .8em; font-size: 21px; }
+  /* ---------- gráficos ---------- */
+  .chart{margin:2em -40px 2.2em;border:var(--borde);border-radius:var(--radio);background:#fff;overflow:hidden;box-shadow:6px 6px 0 var(--tinta)}
+  .chart .tab{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:var(--borde);font-family:var(--sans);font-weight:800;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase}
+  .chart .tab svg{width:20px;height:20px}
+  .chart.t1 .tab{background:var(--amarillo)} .chart.t2 .tab{background:var(--verde)} .chart.t3 .tab{background:var(--lavanda)} .chart.t4 .tab{background:var(--naranja);color:var(--crema)}
+  .chart iframe{display:block;width:0;min-width:100%!important;border:none;padding:10px 6px 0}
+  .chart figcaption{border-top:1.5px dashed #cbb9a3;background:var(--crema)}
 
-  a { color: var(--acento); }
+  /* ---------- fotos internas ---------- */
+  .photo{margin:2.2em -80px;border:var(--borde);border-radius:var(--radio);overflow:hidden;background:var(--crema);box-shadow:-6px 6px 0 var(--naranja)}
+  .photo.alt{box-shadow:6px 6px 0 var(--verde)}
+  .photo img{width:100%;height:auto;aspect-ratio:16/8;object-fit:cover;border-bottom:var(--borde)}
 
-  /* En pantallas de celular: letra un poco menor y cifras una debajo de otra */
-  @media (max-width: 560px) {
-    body { font-size: 18px; }
-    h1 { font-size: 31px; }
-    .cifras { grid-template-columns: 1fr; }
+  /* ---------- destacado ---------- */
+  .pull{margin:2em 0;padding:26px 28px;background:var(--lavanda);border:var(--borde);border-radius:var(--radio);font-family:var(--sans);font-size:21px;line-height:1.45;font-weight:500;position:relative}
+  .pull b{font-family:var(--display);font-weight:400;font-size:1.5em;display:block;line-height:1.05;margin-bottom:6px}
+
+  /* ---------- inconsistencias ---------- */
+  .issues{list-style:none;padding:0;margin:1.4em 0 2em;display:grid;gap:16px}
+  .issues li{background:#fff;border:var(--borde);border-radius:var(--radio);padding:20px 22px 18px 74px;position:relative;font-size:17.5px;line-height:1.6}
+  .issues li::before{content:attr(data-n);position:absolute;left:18px;top:18px;width:40px;height:40px;border-radius:50%;border:var(--borde);display:grid;place-items:center;font-family:var(--display);font-size:20px;background:var(--amarillo)}
+  .issues li:nth-child(2)::before{background:var(--verde)}
+  .issues li:nth-child(3)::before{background:var(--lavanda)}
+  .issues strong{font-family:var(--sans);font-weight:700}
+
+  /* ---------- párrafos de cierre ---------- */
+  .closing{background:var(--naranja);color:var(--crema);margin:3em 0 0;padding:64px 20px;position:relative;overflow:hidden}
+  .closing .article p{color:var(--crema)}
+  .closing .article p:first-child{font-size:1.1em}
+  .closing .deco.f3{width:180px;right:-50px;bottom:-50px;color:var(--amarillo)}
+  .closing .deco.b3{width:120px;left:4%;top:24px;color:var(--naranja-osc);transform:rotate(30deg)}
+
+  /* ---------- cómo hicimos esta nota ---------- */
+  .method{max-width:900px;margin:64px auto 0;padding:0 20px}
+  .method-box{background:var(--verde);border:var(--borde);border-radius:var(--radio);padding:34px 36px;box-shadow:8px 8px 0 var(--tinta)}
+  .method h3,.credits h3{font-family:var(--display);font-weight:400;font-size:34px;margin:0 0 18px;line-height:1}
+  .method ul{margin:0;padding:0;list-style:none;font-family:var(--sans);font-size:16px;line-height:1.55;display:grid;gap:12px}
+  .method li{background:var(--crema);border:2px solid var(--tinta);border-radius:12px;padding:12px 16px}
+  .method li b{font-weight:700}
+  .method li ul{margin-top:10px;gap:6px}
+  .method li ul li{background:transparent;border:none;padding:0 0 0 18px;position:relative}
+  .method li ul li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;border-radius:50%;background:var(--naranja)}
+
+  /* ---------- créditos ---------- */
+  .credits{max-width:900px;margin:56px auto 0;padding:0 20px 72px}
+  .credits-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .credit-card{background:#fff;border:var(--borde);border-radius:14px;overflow:hidden;font-family:var(--sans);font-size:14px;line-height:1.45}
+  .credit-card img{width:100%;aspect-ratio:4/3;object-fit:cover;border-bottom:var(--borde)}
+  .credit-card div{padding:12px 14px}
+  .credit-card b{display:block;font-size:15px;margin-bottom:4px}
+  .credits .note{font-family:var(--sans);font-size:14px;color:var(--tinta-2);margin-top:18px}
+
+  /* ---------- pie de página ---------- */
+  footer{background:var(--tinta);color:var(--crema);font-family:var(--sans);font-size:14px;padding:28px 20px;text-align:center}
+  footer b{color:var(--amarillo)}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:1000px){ .photo{margin-left:-20px;margin-right:-20px} .chart{margin-left:-10px;margin-right:-10px} }
+  @media (max-width:860px){ .stats{grid-template-columns:repeat(2,1fr)} .credits-grid{grid-template-columns:1fr} }
+  @media (max-width:560px){
+    body{font-size:18px}
+    .hero{padding-top:40px}
+    .stats{grid-template-columns:1fr}
+    .hero{background:linear-gradient(var(--naranja) calc(100% - 120px), var(--crema) calc(100% - 120px))}
+    .hero-photo img{aspect-ratio:4/3}
+    .issues li{padding-left:22px;padding-top:70px}
+    .method-box{padding:24px 18px}
+    .deco.b1{display:none}
+    .photo,.chart{margin-left:0;margin-right:0}
   }
 </style>
 </head>
-
 <body>
 
-<!-- ============ ENCABEZADO ============ -->
-<header>
-  <div>
-    <!-- 2. SECCIÓN: el tema general (por ejemplo, Educación, Seguridad, Salud) -->
-    <span class="seccion">Sección</span>
+<!-- ============================================================
+     CONTENIDO VISIBLE DE LA PÁGINA
+     ============================================================ -->
 
-    <!-- 3. TITULAR: el hallazgo principal, sin exagerar -->
-    <h1>Escriba aquí su titular</h1>
+<!-- FORMAS DECORATIVAS: flor, hueso y huella que se reutilizan como adornos -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="flor" viewBox="0 0 100 100"><path fill="currentColor" d="M50 6c8 0 12 12 18 16s19-1 23 6-5 15-5 22 9 15 5 22-17 2-23 6-10 16-18 16-12-12-18-16-19 1-23-6 5-15 5-22-9-15-5-22 17-2 23-6S42 6 50 6z"/></symbol>
+    <symbol id="hueso" viewBox="0 0 120 50"><path fill="currentColor" d="M18 4a13 13 0 0 1 12 8h60a13 13 0 1 1 13 13 13 13 0 1 1-13 13H30a13 13 0 1 1-12-21A13 13 0 0 1 18 4z"/></symbol>
+    <symbol id="huella" viewBox="0 0 100 100"><g fill="currentColor"><ellipse cx="50" cy="66" rx="22" ry="19"/><ellipse cx="24" cy="40" rx="10" ry="13"/><ellipse cx="42" cy="24" rx="10" ry="13"/><ellipse cx="62" cy="24" rx="10" ry="13"/><ellipse cx="78" cy="40" rx="10" ry="13"/></g></symbol>
+  </defs>
+</svg>
 
-    <!-- 4. BAJADA: amplía el titular con la cifra clave -->
-    <p class="bajada">Escriba aquí la bajada: una o dos frases que amplían el titular y dan la cifra más importante.</p>
+<!-- ============================================================
+     1. BARRA SUPERIOR: nombre del proyecto y sección
+     ============================================================ -->
+<div class="topbar">
+  <span><strong>Corte de cuentas</strong> · Centro de Bienestar Animal</span>
+  <span>Bienestar Animal / Barranquilla</span>
+</div>
 
-    <!-- 5. FIRMA Y FECHA -->
-    <p class="firma">Por <strong>Su nombre</strong><br>Ciudad · fecha de publicación</p>
+<!-- ============================================================
+     2. PORTADA (encabezado de la nota)
+     ============================================================ -->
+<header class="hero">
+  <!-- Adornos de la portada (flores y huesos) -->
+  <svg class="deco f1" aria-hidden="true"><use href="#flor"/></svg>
+  <svg class="deco f2" aria-hidden="true"><use href="#flor"/></svg>
+  <svg class="deco b1" viewBox="0 0 120 50" aria-hidden="true"><use href="#hueso"/></svg>
+  <svg class="deco b2" viewBox="0 0 120 50" aria-hidden="true"><use href="#hueso"/></svg>
+
+  <div class="hero-inner">
+    <!-- 2.1 ANTETÍTULO / SECCIÓN -->
+    <span class="kicker"><span class="dot"></span>Bienestar Animal · Barranquilla</span>
+    <!-- 2.2 TITULAR -->
+    <h1><span class="big">1.320 de 1.320:</span> las metas que se cumplen al milímetro en el Bienestar Animal de Barranquilla</h1>
+    <!-- 2.3 BAJADA (sumario) -->
+    <p class="bajada">Un análisis de 32 informes de gestión en SECOP II muestra que el Distrito paga mensualidades casi fijas mientras las esterilizaciones y jornadas rozan los topes pactados, las adopciones apenas superan el margen mínimo y persisten inconsistencias entre soportes y supervisión.</p>
+    <!-- 2.4 FIRMA (autora) -->
+    <div class="byline"><span>Por <b>María de los Ángeles Castaño Velásquez</b></span><span>Maestría en Periodismo</span></div>
   </div>
+
+  <!-- 2.5 FOTO PRINCIPAL + PIE DE FOTO + CRÉDITO -->
+  <figure class="hero-photo">
+    <div class="frame">
+      <img src="img/fachada.jpg" alt="Entrada del Centro de Bienestar Animal de Barranquilla, con el muro del logo CBA y una camioneta blanca y verde de la Patrulla Animal." width="1400" height="933">
+      <figcaption>Entrada del Centro de Bienestar Animal, en la vía a Juan Mina, con un vehículo de la Patrulla Animal. <span class="credito"><a href="https://noticiasbq.com/cba-hara-jornada-de-desinfeccion-para-fortalecer-condiciones-sanitarias-en-la-atencion-de-animales/" target="_blank" rel="noopener">Foto: Noticias BQ</a></span></figcaption>
+    </div>
+  </figure>
 </header>
 
-<!-- ============ CUERPO DE LA NOTA ============ -->
-<article>
+<div class="spacer-hero"></div>
 
-  <!-- 6. ENTRADA: qué, quién, cuándo, dónde y según quién -->
-  <p>Escriba aquí la entrada. En dos o tres líneas, cuente el hallazgo principal: qué pasó, a quién, cuándo, dónde y según qué fuente.</p>
+<!-- ============================================================
+     3. CIFRAS CLAVE (destacados con los datos principales)
+     ============================================================ -->
+<p class="section-label">Las cifras del corte</p>
+<section class="stats" aria-label="Cifras clave">
+  <div class="stat"><span class="num">$4.513 M</span><p>ejecutados en la construcción del Centro de Bienestar Animal.</p></div>
+  <div class="stat"><span class="num">$17.810 M</span><p>facturados por FUNCUAN en 32 períodos de operación entre mayo de 2023 y mayo de 2026.</p></div>
+  <div class="stat"><span class="num">87,5 %</span><p>de los informes entre 2024 y 2026 reportaron esterilizaciones pegadas al tope contractual (entre 1.320 y 1.330 cirugías).</p></div>
+  <div class="stat"><span class="num">170</span><p>adopciones en 2024–2025: menos del 1 % de las atenciones en sede.</p></div>
+</section>
 
-  <p>Escriba aquí el segundo párrafo. Dé contexto: de dónde salen los datos y por qué importa la historia.</p>
+<!-- ============================================================
+     4. CUERPO DE LA NOTA
+     ============================================================ -->
+<main class="article" style="margin-top:56px">
 
-  <!-- 7. CIFRAS DESTACADAS: tres números que el lector debe recordar -->
-  <div class="cifras">
-    <div><b>00 %</b>qué significa la primera cifra</div>
-    <div><b>00</b>qué significa la segunda cifra</div>
-    <div><b>00 → 00</b>qué significa la tercera cifra</div>
+  <!-- 4.1 ENTRADA (LEAD) -->
+  <p class="lead">Entre mayo de 2023 y mayo de 2026, operar el Centro de Bienestar Animal (CBA) de Barranquilla representó una facturación diaria de entre $16,7 millones y $21,8 millones, según los registros de SECOP II y las facturas electrónicas revisadas. Sin embargo, el desembolso distrital funciona como una mensualidad casi invariable, sin importar si en la sede se registran 891 o 1.676 procedimientos en un mismo período.</p>
+
+  <!-- GRÁFICO 1: distribución de la inversión (anillo, Datawrapper) + fuente -->
+  <figure class="chart t1">
+    <div class="tab"><svg aria-hidden="true"><use href="#huella"/></svg>Inversión</div>
+    <iframe title="Ocho de cada diez pesos se han ido en operar el centro" aria-label="Gráfico de anillo" id="datawrapper-chart-vr6HV" src="https://datawrapper.dwcdn.net/vr6HV/1/" scrolling="no" frameborder="0" height="479" data-external="1" loading="lazy"></iframe>
+    <figcaption>Fuente: informes de gestión y facturas de FUNCUAN en SECOP II (2023–2026); contrato y acta de liquidación LP-005-2021. <span class="credito">Gráfico: Datawrapper</span></figcaption>
+  </figure>
+
+  <!-- 4.2 INTERTÍTULO 1 + DESARROLLO -->
+  <h2 class="c1">Un cheque mensual que no se mueve con la demanda</h2>
+
+  <p>En 32 períodos de operación cubiertos por informes de gestión —entre el 16 de mayo de 2023 y el 4 de mayo de 2026, un total de 935 días—, el operador privado Fundación Cuidado Animal (FUNCUAN) facturó $17.810 millones con IVA a través de cuatro contratos sucesivos. El monto anual facturado pasó de $4.575 millones en ocho informes de 2023 a $5.300 millones en diez informes de 2024, $6.102 millones en once informes de 2025 y $1.833 millones en los tres primeros informes de 2026.</p>
+
+  <!-- GRÁFICO 2: facturación frente a actividad (líneas, Datawrapper) + fuente -->
+  <figure class="chart t2">
+    <div class="tab"><svg aria-hidden="true"><use href="#huella"/></svg>Facturación vs. actividad</div>
+    <iframe title="El pago casi no cambia, aunque la actividad sí" aria-label="Líneas" id="datawrapper-chart-dOGSW" src="https://datawrapper.dwcdn.net/dOGSW/1/" scrolling="no" frameborder="0" height="475" data-external="1" loading="lazy"></iframe>
+    <figcaption>Fuente: informes de gestión y facturas de FUNCUAN en SECOP II (2023–2026). <span class="credito">Gráfico: Datawrapper</span></figcaption>
+  </figure>
+
+  <p>A ese costo operativo se suma la obra física del centro, contratada mediante licitación con Constructora F.G. S.A. Tras tres prórrogas y una adición de $1.300 millones, el contrato pasó de $3.258 millones iniciales a $4.558 millones contratados y $4.513 millones ejecutados, con liquidación bilateral en agosto de 2023.</p>
+
+  <p>En el día a día, la facturación no responde a las necesidades de atención. Durante los diez primeros períodos de 2025, por ejemplo, cada cobro se mantuvo en $572 millones, mientras las atenciones en la sede fluctuaron entre 1.163 y 1.592 —una brecha del 37 % entre el punto más bajo y el más alto—. En 2026, el período de mayor actividad reportada en sede (marzo–abril, con 1.676 atenciones) se facturó en $611 millones, exactamente lo mismo que el período anterior, que registró 1.465 atenciones.</p>
+
+  <!-- GRÁFICO 3: costo por atención (tabla, Datawrapper) + fuente -->
+  <figure class="chart t3">
+    <div class="tab"><svg aria-hidden="true"><use href="#huella"/></svg>Costo por atención</div>
+    <iframe title="Una misma factura, un costo por atención que cambia mes a mes" aria-label="Tabla" id="datawrapper-chart-2qhj9" src="https://datawrapper.dwcdn.net/2qhj9/1/" scrolling="no" frameborder="0" height="540" data-external="1" loading="lazy"></iframe>
+    <figcaption>Fuente: informes de gestión y facturas de FUNCUAN en SECOP II; costo por atención calculado por la autora. <span class="credito">Gráfico: Datawrapper</span></figcaption>
+  </figure>
+
+  <!-- 4.3 INTERTÍTULO 2 + DESARROLLO -->
+  <h2 class="c2">El techo de las metas: <span class="hl">reportes pegados al límite</span></h2>
+
+  <p>Al revisar las obligaciones con meta cuantificable —esterilizaciones y atención integral en barrios—, los reportes tienden a frenar justo donde empieza o termina el tope contractual.</p>
+
+  <!-- DESTACADO: dato resaltado dentro del texto -->
+  <div class="pull"><b>21 de 24</b>períodos analizados entre 2024 y 2026 reportaron entre 1.320 y 1.330 esterilizaciones.</div>
+
+  <p>Entre 2024 y 2026, en 21 de los 24 períodos analizados, las esterilizaciones reportadas se concentraron entre 1.320 y 1.330 cirugías. En atención integral en barrios, cuando la meta en 2024 era de 600 animales, nueve de los diez períodos superaron ese umbral (entre 604 y 767); desde 2025, cuando el contrato fijó hasta “600 animales mensuales”, los 14 períodos reportados entre 2025 y 2026 marcaron 600, 601 o 606 animales.</p>
+
+  <!-- GRÁFICO 4: metas frente al tope del contrato (líneas, Datawrapper) + fuente -->
+  <figure class="chart t4">
+    <div class="tab"><svg aria-hidden="true"><use href="#huella"/></svg>Metas vs. tope</div>
+    <iframe title="Esterilizaciones y animales en atención integral en barrios reportados en cada período frente al tope del contrato, 2024–2026." aria-label="Líneas" id="datawrapper-chart-15mAs" src="https://datawrapper.dwcdn.net/15mAs/1/" scrolling="no" frameborder="0" height="569" data-external="1" loading="lazy"></iframe>
+    <figcaption>Fuente: informes de gestión de FUNCUAN en SECOP II (2024–2026). <span class="credito">Gráfico: Datawrapper</span></figcaption>
+  </figure>
+
+  <p>Lo anterior abre interrogantes sobre hasta qué punto la administración está enfocada en lograr aumentar la cobertura de bienestar para los animales de compañía en la ciudad o presentar cifras en prensa. Cuando un programa público parece calibrarse para cumplir con cifras en lugar de ponerse realmente al servicio de las necesidades, el riesgo es que la meta deje de ser una exigencia de gestión y se convierta en un eslabón cómodo que no propone ir más allá, trayendo consigo negligencia y un interminable contexto de miseria para quienes pretende cuidar. Esa dinámica se vuelve aún más notoria cuando se revisa el detrás de cada reporte.</p>
+
+  <!-- FOTO 2 + PIE DE FOTO + CRÉDITO -->
+  <figure class="photo">
+    <img src="img/atencion.jpg" alt="Una veterinaria con gorra y guantes atiende a una mascota junto a un hombre, bajo una carpa durante una jornada." width="1200" height="535" loading="lazy">
+    <figcaption>Atención veterinaria a una mascota durante una jornada del programa de Bienestar Animal. <span class="credito">Foto: El Tiempo</span></figcaption>
+  </figure>
+
+  <p>El propio esquema de pago ayuda a explicar esa regularidad: el cobro mensual se habilita tras la aprobación del informe, de modo que quedarse corto puede frenar el pago y superar el tope no añade ingresos extra. A ello se suma que las cifras son reportadas por el mismo contratista que cobra y que los anexos anunciados en los informes —como listados nominales, microchips o historias clínicas— no están disponibles en SECOP II; sin esos soportes públicos, la ciudadanía solo tiene la palabra del operador sobre lo que realmente ocurrió.</p>
+
+  <p>En los informes de 2024 a 2026 resalta además el peso de jornadas en puntos de alta visibilidad, como el Gran Malecón, donde se reportaron 2.707 animales atendidos durante ese lapso.</p>
+
+  <!-- FOTO 3 + PIE DE FOTO + CRÉDITO -->
+  <figure class="photo alt">
+    <img src="https://barranquilla.gov.co/wp-content/uploads/2024/06/cba-primer-aniversario-3.jpeg" alt="Funcionarios y voluntarios posan con perros durante la celebración del primer año del Centro de Bienestar Animal." loading="lazy" referrerpolicy="no-referrer">
+    <figcaption>Celebración del primer año de funcionamiento del CBA, en junio de 2024. <span class="credito"><a href="https://barranquilla.gov.co/mi-barranquilla/centro-de-bienestar-animal-cumple-su-primer-ano" target="_blank" rel="noopener">Foto: Alcaldía de Barranquilla</a></span></figcaption>
+  </figure>
+
+  <!-- 4.4 INTERTÍTULO 3 + DESARROLLO -->
+  <h2 class="c3">La mayor cantidad de atenciones se registran en barrio, <span class="hl">¿qué tanto pesa la sede del CBA?</span></h2>
+
+  <p>Leer las cifras del programa exige distinguir entre lo que ocurre dentro del edificio del CBA y lo que se ejecuta por fuera, así como entre procedimientos y animales únicos. Solo las atenciones en la sede miden la actividad interna del centro —y allí se suman procedimientos, no individuos distintos, por lo que un mismo animal puede contarse más de una vez—, mientras que esterilizaciones, jornadas barriales y emergencias ocurren en su mayoría fuera de las instalaciones.</p>
+
+  <p>Entre 2024 y 2026 se contabilizaron 29.229 atenciones en la sede frente a 51.156 registros extramurales (31.357 esterilizaciones, 14.802 atenciones integrales en barrios y 4.997 emergencias). Aunque el promedio diario en la sede subió de 22 atenciones en 2023 —calculado sobre los seis períodos que reportan esa cifra— a 33 en 2024, 45 en 2025 y 54 en 2026, las adopciones reportadas siguen siendo marginales: en 2024 y 2025 solo se consignaron 170 adopciones con cifra escrita (123 en 2024 y 47 en 2025, menos del 1 % de las atenciones en sede de esos dos años), y en los tres primeros informes de 2026 no aparece ninguna cifra escrita de adopciones.</p>
+
+  <!-- GRÁFICO 5: atenciones en sede frente a calle (barras, Datawrapper) + fuente -->
+  <figure class="chart t2">
+    <div class="tab"><svg aria-hidden="true"><use href="#huella"/></svg>Sede vs. calle</div>
+    <iframe title="El CBA trabaja más en la calle que en la sede. Las adopciones casi no aparecen" aria-label="Gráfico de barras" id="datawrapper-chart-4y7Oj" src="https://datawrapper.dwcdn.net/4y7Oj/1/" scrolling="no" frameborder="0" height="444" data-external="1" loading="lazy"></iframe>
+    <figcaption>Fuente: informes de gestión de FUNCUAN en SECOP II (2024–2026). <span class="credito">Gráfico: Datawrapper</span></figcaption>
+  </figure>
+
+  <p>En emergencias, los registros de 2026 dejan ver por primera vez la distancia frente a la demanda ciudadana canalizada por la línea 195: de 883 emergencias reportadas por ese canal en los dos períodos con ese dato (marzo–abril y abril–mayo de 2026), 216 no fueron atendidas (24,5 %).</p>
+
+  <!-- GRÁFICO 6: emergencias atendidas y no atendidas (barras apiladas, Datawrapper) + fuente -->
+  <figure class="chart t1">
+    <div class="tab"><svg aria-hidden="true"><use href="#huella"/></svg>Emergencias</div>
+    <iframe title="1 de cada 4 emergencias reportadas no fue atendida" aria-label="Barras apiladas" id="datawrapper-chart-0GmAi" src="https://datawrapper.dwcdn.net/0GmAi/2/" scrolling="no" frameborder="0" height="265" data-external="1" loading="lazy"></iframe>
+    <figcaption>Fuente: informes de gestión de FUNCUAN en SECOP II (marzo–mayo de 2026). <span class="credito">Gráfico: Datawrapper</span></figcaption>
+  </figure>
+
+  <!-- 4.5 INTERTÍTULO 4 + DESARROLLO -->
+  <h2 class="c4">Inconsistencias contables y un paréntesis sin informes</h2>
+
+  <p>El contraste entre facturas, formatos de supervisión y registros en SECOP II evidencia descuadres documentales y vacíos de información que exigen aclaración:</p>
+
+  <!-- LISTA DE INCONSISTENCIAS (tres hallazgos numerados) -->
+  <ul class="issues">
+    <li data-n="1"><strong>Diferencias entre SECOP y los soportes:</strong> En el informe 9 de 2024, SECOP registra $550 millones, mientras otros soportes indican $500 millones; en el informe 10 de 2024, la plataforma muestra $366.869.747,90 frente a una factura (F-137) de $400 millones. En 2023, siete de las ocho facturas aparecen en SECOP por el neto tras retenciones y una sin IVA ($4.359 millones en la plataforma frente a $4.575 millones con IVA en las facturas).</li>
+    <li data-n="2"><strong>Errores de suma y fechas cruzadas:</strong> en el informe 8 de 2025, el total de atenciones en sede (1.335) no coincide con la suma de su desglose (1.355); en los informes 1 y 3 de 2026 se reportan 34 y 23 animales trasladados desde puntos críticos, cuando en cada período solo se valoraron 10, y el cuadro de emergencias del informe 1 de 2026 pertenece al período siguiente.</li>
+    <li data-n="3"><strong>Emergencias que no cuadran:</strong> entre marzo y mayo de 2026, la línea 195 canalizó 883 emergencias y el operador reportó 216 sin atención, lo que supondría 667 atendidas; sin embargo, esos mismos informes registran 514 emergencias atendidas en total.</li>
+  </ul>
+</main>
+
+<!-- ============================================================
+     5. CIERRE DE LA NOTA (remate)
+     ============================================================ -->
+<section class="closing">
+  <svg class="deco f3" aria-hidden="true"><use href="#flor"/></svg>
+  <svg class="deco b3" viewBox="0 0 120 50" aria-hidden="true"><use href="#hueso"/></svg>
+  <div class="article">
+    <p>Más de $22.300 millones sumados entre la construcción del CBA y los $17.810 millones facturados por su operación entre 2023 y 2026 plantean una pregunta de fondo para el control público en Barranquilla: cómo se garantiza que cada peso invertido se traduzca en bienestar animal verificable y no solo en informes que cumplen con el trámite. Mientras no se publiquen los anexos de soporte, no se diferencie con claridad el destino real de cada animal atendido y no se aclaren los desfases entre facturas, contratos y períodos sin reporte, la rendición de cuentas del programa seguirá incompleta.</p>
+    <p>Al final, las cifras dejan al descubierto un vacío más profundo: la ausencia de una apuesta integral del Distrito frente al abandono y el maltrato en la ciudad. Sin una política sostenida de educación ciudadana, sin articulación con las fundaciones y rescatistas que sostienen buena parte de la carga en los barrios y con un centro que funciona más como unidad médica de alcance limitado que como eje de solución estructural, los millones invertidos corren el riesgo de maquillar el problema mientras miles de animales siguen a la deriva en las calles de Barranquilla.</p>
   </div>
+</section>
 
-  <!-- 8. CUERPO: un subtítulo (h2) por cada hallazgo. Para agregar otro, copie desde <h2> hasta el último </p> -->
-  <h2>Subtítulo del primer hallazgo</h2>
-  <p>Desarrolle aquí el primer hallazgo, con sus cifras y su fuente.</p>
+<!-- ============================================================
+     6. FICHA METODOLÓGICA: «Cómo hicimos esta nota»
+     ============================================================ -->
+<section class="method" id="metodologia">
+  <div class="method-box">
+    <h3>Cómo hicimos esta nota</h3>
+    <ul>
+      <li><b>Fuentes:</b> 32 informes de gestión de FUNCUAN y sus facturas en SECOP II (16 de mayo de 2023 a 4 de mayo de 2026, 935 días); contrato, adición y acta de liquidación de la obra (LP-005-2021); formatos de supervisión.</li>
+      <li><b>Montos:</b> lo facturado con IVA, no lo pagado, porque SECOP II no registra pagos efectivos.</li>
+      <li><b>Cobertura:</b> no son tres años exactos; hay meses sin contrato a comienzos de 2024, 2025 y 2026.</li>
+      <li><b>Cálculos propios:</b> costo por atención, promedios diarios y porcentaje de cumplimiento de metas.</li>
+      <li><b>Unidades:</b> las atenciones en sede cuentan procedimientos, no animales distintos.</li>
+      <li><b>Inteligencia artificial:</b>
+        <ul>
+          <li>Claude (Anthropic): revisión de documentos, comprobación de operaciones, detección de inconsistencias, cruce de cifras y preparación de datos para los gráficos, hechos en Datawrapper.</li>
+          <li>Gemini y NotebookLM (Google): organización de la información para la redacción.</li>
+          <li>Cada cifra se verificó en los documentos originales. La redacción y las conclusiones son de la autora.</li>
+        </ul>
+      </li>
+      <li><b>Limitación:</b> todos los resultados operativos son autorreporte del contratista; en SECOP no constan anexos nominales ni auditorías independientes.</li>
+    </ul>
+  </div>
+</section>
 
-  <!-- 9. GRÁFICO: pegue el código completo de Datawrapper en lugar del comentario -->
-  <figure>
-    <!-- Pegue aquí el código del gráfico 1 de Datawrapper -->
-    <figcaption>Fuente: nombre de la fuente. n = número de casos.</figcaption>
-  </figure>
+<!-- ============================================================
+     7. CRÉDITOS DE LAS IMÁGENES (foto, medio, fecha y enlace a la fuente)
+     ============================================================ -->
+<section class="credits" id="creditos">
+  <h3>Créditos de las imágenes</h3>
+  <div class="credits-grid">
+    <div class="credit-card">
+      <img src="img/fachada.jpg" alt="" loading="lazy">
+      <div><b>Foto: Noticias BQ</b>Entrada del CBA, vía a Juan Mina. Publicada el 15 de abril de 2024 en <a href="https://noticiasbq.com/cba-hara-jornada-de-desinfeccion-para-fortalecer-condiciones-sanitarias-en-la-atencion-de-animales/" target="_blank" rel="noopener">noticiasbq.com</a>.</div>
+    </div>
+    <div class="credit-card">
+      <img src="img/atencion.jpg" alt="" loading="lazy">
+      <div><b>Foto: El Tiempo</b>Atención veterinaria en jornada. Imagen alojada en <a href="https://imagenes2.eltiempo.com/files/image_1200_535/uploads/2024/06/24/6679cad4517e9.jpeg" target="_blank" rel="noopener">eltiempo.com</a> (junio de 2024).</div>
+    </div>
+    <div class="credit-card">
+      <img src="https://barranquilla.gov.co/wp-content/uploads/2024/06/cba-primer-aniversario-3.jpeg" alt="" loading="lazy" referrerpolicy="no-referrer">
+      <div><b>Foto: Alcaldía de Barranquilla</b>Primer aniversario del CBA. Publicada el 25 de junio de 2024 en <a href="https://barranquilla.gov.co/mi-barranquilla/centro-de-bienestar-animal-cumple-su-primer-ano" target="_blank" rel="noopener">barranquilla.gov.co</a>.</div>
+    </div>
+  </div>
+  <p class="note">Las fotografías pertenecen a sus respectivos medios y entidades, y se usan con fines periodísticos y académicos. Gráficos elaborados en Datawrapper con datos de SECOP II.</p>
+</section>
 
-  <h2>Subtítulo del segundo hallazgo</h2>
-  <p>Desarrolle aquí el segundo hallazgo.</p>
-
-  <!-- 10. CITA: una voz que da contexto humano a los números -->
-  <blockquote>
-    "Escriba aquí la cita textual."
-    <cite>Nombre o descripción de quien habla</cite>
-  </blockquote>
-
-  <h2>Subtítulo del tercer hallazgo</h2>
-  <p>Desarrolle aquí el tercer hallazgo, incluso si no salió como esperaba.</p>
-
-  <!-- 11. IMAGEN (opcional): para que aparezca, borre la línea que dice INICIO y la que dice FIN -->
-  <!-- INICIO
-  <figure>
-    <img src="nombre-de-la-imagen.jpg" alt="Describa lo que se ve en la imagen">
-    <figcaption>Descripción de la imagen. Foto: nombre del autor.</figcaption>
-  </figure>
-  FIN -->
-
-  <!-- 12. CÓMO HICIMOS ESTA NOTA: datos, cálculos, límites y decisiones -->
-  <section class="metodo">
-    <h2>Cómo hicimos esta nota</h2>
-    <p><strong>Los datos.</strong> Qué fuente usó, qué periodo cubre y cuántos casos tiene.</p>
-    <p><strong>Los cálculos.</strong> Qué indicadores calculó: numerador, denominador y fórmula.</p>
-    <p><strong>Los límites.</strong> Qué no dicen los datos.</p>
-    <p><strong>Descargue los datos:</strong> <a href="nombre-del-archivo.csv">nombre del archivo</a></p>
-  </section>
-
-</article>
-
-<!-- ============ PIE DE PÁGINA ============ -->
+<!-- ============================================================
+     8. PIE DE PÁGINA
+     ============================================================ -->
 <footer>
-  Nota elaborada para el módulo Periodismo de Precisión y visualización de datos.
+  <b>Corte de cuentas del Centro de Bienestar Animal de Barranquilla</b> · Trabajo de maestría en Periodismo
 </footer>
 
+<!-- ============================================================
+     SCRIPT: ajusta automáticamente la altura de los gráficos de Datawrapper
+     ============================================================ -->
+<script>
+!function(){"use strict";window.addEventListener("message",function(a){if(void 0!==a.data["datawrapper-height"]){var e=document.querySelectorAll("iframe");for(var t in a.data["datawrapper-height"])for(var r=0;r<e.length;r++)if(e[r].contentWindow===a.source){var i=a.data["datawrapper-height"][t]+"px";e[r].style.height=i}}})}();
+</script>
 </body>
 </html>
